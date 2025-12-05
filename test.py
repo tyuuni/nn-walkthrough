@@ -4,8 +4,6 @@ from graphviz import Digraph
 
 import random
 import numpy as np
-import matplotlib.pyplot as plt
-%matplotlib inline
 
 def trace(root):
     nodes, edges = set(), set()
@@ -55,7 +53,7 @@ def draw_dot(root, format='svg', rankdir='LR'):
 # draw_dot(lv1).view()
 # print(l1.parameters())
 
-# m1 = MLP(3, [2, 1])
-# draw_dot(m1([1.0, 2.0, 3.0])).view()
+m1 = MLP(3, [2, 1])
+draw_dot(m1([1.0, 2.0, 3.0])).view()
 
 
