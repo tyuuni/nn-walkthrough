@@ -54,6 +54,16 @@ def draw_dot(root, format='svg', rankdir='LR'):
 # print(l1.parameters())
 
 m1 = MLP(3, [2, 1])
-draw_dot(m1([1.0, 2.0, 3.0])).view()
+v = m1([1.1, 2.2, 3.3])
+print('v:', v)
+v.backward()
+for p in m1.parameters():
+    p.data += -0.01 * p.grad
+v2 = m1([1.1, 2.2, 3.3])
+print('v2:', v2)
+for p in m1.parameters():
+    p.grad = 0
+v2.backward()
+draw_dot(v2).view()
 
 
